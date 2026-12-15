@@ -44,14 +44,14 @@ Parked: D-005 (app name), D-007 (text note in the design sketch), F-018 to F-022
 | D-002 | High | Open | Choose base design or own design (WEB.md point 9). The design sketch is a proposal for an own design. |
 | D-003 | High | Open | Hosting, address and backend. Ask trythis-infra (shared Cloudflare account and domains). |
 | D-004 | High | Open | Sign-in model with end-to-end encryption: what the user types on a new device, and what happens with a forgotten password. |
-| F-001 | High | Open | Installable PWA, works offline, IndexedDB storage, WEB.md basics. |
-| F-002 | High | Open | Text notes and checklists: create, edit, delete, pin, colour, switch between text and checklist, drag to reorder items, collapsible checked items. |
-| F-003 | High | Open | Archive, trash with automatic emptying after 30 days, undo toast. |
-| F-004 | High | Open | Sorting: last edited (default), created, title A–Ö, reminder time, manual. Checklist items A–Ö. Swedish collation (Å, Ä, Ö last). |
-| F-005 | Medium | Open | Theme: Auto (default), Light, Dark. |
-| F-006 | High | Open | Fast local search. |
-| F-007 | Medium | Open | The three most recent links in a note shown clickable on the card. |
-| F-008 | Medium | Open | Select text and format it from a toolbar (heading, bold, italic, strikethrough, lists, checklist, quote, link); Markdown shortcuts; stored as Markdown. |
+| F-001 | High | In progress (2026-12-15, Claude chat session) | Installable PWA, works offline, IndexedDB storage, WEB.md basics. |
+| F-002 | High | In progress (2026-12-15, Claude chat session) | Text notes and checklists: create, edit, delete, pin, colour, switch between text and checklist, drag to reorder items, collapsible checked items. |
+| F-003 | High | In progress (2026-12-15, Claude chat session) | Archive, trash with automatic emptying after 30 days, undo toast. |
+| F-004 | High | In progress (2026-12-15, Claude chat session) | Sorting: last edited (default), created, title A–Ö, reminder time, manual. Checklist items A–Ö. Swedish collation (Å, Ä, Ö last). |
+| F-005 | Medium | In progress (2026-12-15, Claude chat session) | Theme: Auto (default), Light, Dark. |
+| F-006 | High | In progress (2026-12-15, Claude chat session) | Fast local search. |
+| F-007 | Medium | In progress (2026-12-15, Claude chat session) | The three most recent links in a note shown clickable on the card. |
+| F-008 | Medium | In progress (2026-12-15, Claude chat session) | Select text and format it from a toolbar (heading, bold, italic, strikethrough, lists, checklist, quote, link); Markdown shortcuts; stored as Markdown. |
 | F-009 | High | Open | Account, end-to-end encryption, 12-word recovery key shown at setup. |
 | F-010 | High | Open | Encrypted sync between devices; keep both versions on conflict. |
 | F-011 | High | Open | Export all notes (JSON and Markdown). |
