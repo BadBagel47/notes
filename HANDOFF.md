@@ -34,11 +34,12 @@ Stack: Svelte 5 + Vite + TypeScript, Tiptap 3 with @tiptap/markdown for the text
 ## One-time actions
 
 - Done: Dependabot security updates, secret scanning and push protection are on (checked 2026-12-15).
+- Pending (2026-12-15): turn on GitHub Pages with "GitHub Actions" as source (the agent cannot do it through the API). The first deploy failed only because Pages was off; re-run the workflow afterwards.
 - Pending: CodeQL default setup is not configured. The repo now has code; the user is asked to turn it on.
 
 ## Limitations (2026-12-15)
 
-- The agent can push to main and read repo settings through the REST API, but cannot read Dependabot alert settings (403).
+- The agent can push to main (including workflow files) and read repo settings and Actions runs through the REST API, but cannot read Dependabot alert settings or change Pages settings (403).
 
 ## Documentation map
 
