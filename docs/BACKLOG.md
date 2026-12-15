@@ -12,7 +12,7 @@ Prioritised for: encryption and sync next, then reminders.
   - Question: sign-in model (D-004). Recommendation: password-based account where the encryption key never leaves the device, plus the recovery key.
 - **B** – strong model, high level – Sync between devices – builds on A – waiting for answers
   - F-010 – Encrypted sync between Android and Mac, keeping both versions on conflict
-  - Question: hosting, address and backend (D-003). Recommendation: Cloudflare Worker with a D1 database under trythis.one, arranged with trythis-infra.
+  - Question: hosting and backend (D-003); the address is decided: notes.trythis.one. Recommendation: Cloudflare Worker with a D1 database, arranged with trythis-infra.
 - **C** – strong model, high level – Reminders – builds on B
   - F-012 – Reminders with push notifications, including recurring, and sorting notes by reminder time
   - F-013 – Note content in the notification, decrypted on the device
@@ -30,7 +30,7 @@ Parked: D-005 (app name), D-007 (text note in the design sketch), F-018 to F-022
 
 | ID | Priority | Status | Item |
 |---|---|---|---|
-| D-003 | High | Open | Hosting, address and backend for sync. Ask trythis-infra (shared Cloudflare account and domains). Until then the app is published on GitHub Pages. |
+| D-003 | High | Open | Hosting and backend for sync. Address decided 2026-12-15: notes.trythis.one. Ask trythis-infra (shared Cloudflare account and domains). Until then the app is published on GitHub Pages. |
 | D-004 | High | Open | Sign-in model with end-to-end encryption: what the user types on a new device, and what happens with a forgotten password. |
 | F-009 | High | Open | Account, end-to-end encryption, 12-word recovery key shown at setup. |
 | F-010 | High | Open | Encrypted sync between devices; keep both versions on conflict. |

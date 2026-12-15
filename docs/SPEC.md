@@ -95,7 +95,7 @@ Proposals, not decisions. Anything that shapes the product is asked as a questio
 - Built with Svelte 5, Vite and TypeScript. Text editor: Tiptap 3 with its Markdown extension. Card previews: markdown-it with HTML disabled.
 - Local storage in IndexedDB; settings (theme, sort) in localStorage. Both are only used for the app's own function, so no cookie consent is needed.
 - The Inter font is bundled with the app, not loaded from Google Fonts.
-- Hosting and address via the shared infrastructure owner (trythis-infra); Cloudflare is the user's preferred provider.
+- Address: notes.trythis.one (decided 2026-12-15). Hosting and address set up via the shared infrastructure owner (trythis-infra); Cloudflare is the user's preferred provider.
 
 ### 5.2 Encryption
 - Key derivation from the password on the device (Argon2id, or PBKDF2 via Web Crypto as fallback). A separate value derived from the password is used to log in, so the server never learns the encryption key.

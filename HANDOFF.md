@@ -3,7 +3,7 @@
 - Rules version: 1.17
 - Inventory: 2026-12-15
 - Project language: English (product text and README)
-- Publishing method: GitHub Pages via the Actions workflow `.github/workflows/deploy.yml` on every push to main: https://badbagel47.github.io/notes/ (moves to Cloudflare with sync, see D-003)
+- Publishing method: GitHub Pages via the Actions workflow `.github/workflows/deploy.yml` on every push to main: https://badbagel47.github.io/notes/ (moves to notes.trythis.one on Cloudflare with sync, see D-003)
 
 ## Current state
 
@@ -29,6 +29,7 @@ Stack: Svelte 5 + Vite + TypeScript, Tiptap 3 with @tiptap/markdown for the text
 - 2026-12-06: App name and the text-note design sketch are set aside for now.
 - 2026-12-15: Own design following the design sketch, not the shared base design (D-002, Q1).
 - 2026-12-15: Published on GitHub Pages until sync needs Cloudflare (Q2).
+- 2026-12-15: The app's address will be notes.trythis.one once it moves off GitHub Pages; set up through trythis-infra (D-003).
 - 2026-12-15: Order of work: notes on one device first, then account, encryption and sync together, then reminders, then share and Keep import, email reminders last.
 
 ## One-time actions
