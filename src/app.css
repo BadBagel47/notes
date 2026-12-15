@@ -1,0 +1,248 @@
+:root {
+  --font: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --bg: #f4f5f7;
+  --surface: #ffffff;
+  --surface-2: #fafbfc;
+  --surface-hover: rgba(28, 31, 36, 0.06);
+  --surface-press: rgba(28, 31, 36, 0.11);
+  --border: #e4e6ea;
+  --border-strong: #d5d8de;
+  --text: #1c1f24;
+  --text-2: #3d4450;
+  --text-3: #5f6672;
+  --accent: #2350c8;
+  --accent-press: #1b3f9e;
+  --on-accent: #ffffff;
+  --accent-text: #1b3f9e;
+  --accent-soft: #e6ecfb;
+  --danger: #b4231f;
+  --chip: rgba(28, 31, 36, 0.07);
+  --scrim: rgba(20, 22, 26, 0.4);
+  --toast-bg: #2a2e35;
+  --toast-text: #f1f3f5;
+  --toast-action: #a9c0ff;
+  --shadow: 0 1px 2px rgba(20, 22, 26, 0.06), 0 8px 24px rgba(20, 22, 26, 0.08);
+  --shadow-lg: 0 12px 40px rgba(20, 22, 26, 0.18);
+
+  --note-default: #ffffff;
+  --note-yellow: #fff3bf;
+  --note-blue: #dcebff;
+  --note-green: #ddf3e4;
+  --note-pink: #fbe2ea;
+  --note-border: rgba(28, 31, 36, 0.09);
+
+  --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%233D4450' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+
+  --radius: 14px;
+  --radius-sm: 10px;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --bg: #121417;
+  --surface: #1e2126;
+  --surface-2: #1a1d21;
+  --surface-hover: rgba(255, 255, 255, 0.07);
+  --surface-press: rgba(255, 255, 255, 0.12);
+  --border: #2c3037;
+  --border-strong: #3a3f47;
+  --text: #e8eaed;
+  --text-2: #c3c8d0;
+  --text-3: #a6adb8;
+  --accent: #3d66db;
+  --accent-press: #2f55c4;
+  --on-accent: #ffffff;
+  --accent-text: #9db6ff;
+  --accent-soft: #1e2a4a;
+  --danger: #ff8a80;
+  --chip: rgba(255, 255, 255, 0.1);
+  --scrim: rgba(0, 0, 0, 0.55);
+  --toast-bg: #e8eaed;
+  --toast-text: #1c1f24;
+  --toast-action: #2350c8;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.5);
+
+  --note-default: #1e2126;
+  --note-yellow: #4a4120;
+  --note-blue: #1f3350;
+  --note-green: #1e3b2b;
+  --note-pink: #4a2533;
+  --note-border: rgba(255, 255, 255, 0.08);
+
+  --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23C3C8D0' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* WEB.md 1: no blue tap highlight; focus ring only for keyboard users. */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+:focus:not(:focus-visible) {
+  outline: none;
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.45;
+  overflow-wrap: break-word;
+  transition: background-color 200ms var(--ease-out), color 200ms var(--ease-out);
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  /* WEB.md 6: a long press on a button does not select text or open the system menu. */
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+button:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+
+input,
+select,
+textarea {
+  font: inherit;
+  /* WEB.md 6: at least 16 px so phones do not zoom in. */
+  font-size: max(16px, 1em);
+  color: inherit;
+}
+
+/* WEB.md 2: own arrow in dropdown menus. */
+select:not([multiple]):not([size]) {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 2.25rem;
+  background-image: var(--select-arrow);
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 0.75rem auto;
+}
+
+a {
+  color: var(--accent-text);
+}
+
+.icon-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-2);
+  transition: background-color 150ms var(--ease-out), transform 150ms var(--ease-out);
+}
+.icon-btn:active {
+  background: var(--surface-press);
+  transform: scale(0.94);
+}
+.icon-btn[aria-pressed='true'] {
+  color: var(--accent-text);
+}
+
+.btn {
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background-color 150ms var(--ease-out), transform 150ms var(--ease-out);
+}
+.btn:active {
+  transform: scale(0.97);
+}
+.btn-primary {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.btn-primary:active {
+  background: var(--accent-press);
+}
+.btn-quiet {
+  color: var(--accent-text);
+}
+.btn-quiet:active {
+  background: var(--surface-press);
+}
+.btn-danger {
+  color: var(--danger);
+}
+.btn-danger:active {
+  background: var(--surface-press);
+}
+
+/* WEB.md 6: hover only with a mouse. */
+@media (hover: hover) {
+  .icon-btn:hover,
+  .btn-quiet:hover,
+  .btn-danger:hover {
+    background: var(--surface-hover);
+  }
+  .btn-primary:hover {
+    background: var(--accent-press);
+  }
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* WEB.md 7: reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

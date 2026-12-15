@@ -4,34 +4,23 @@ IDs: B- bug, F- feature, D- planning/design, one shared series. Priority: High, 
 
 ## Proposed runs
 
-Prioritised for: a working app on one device as soon as possible, then encryption and sync, then reminders.
+Prioritised for: encryption and sync next, then reminders.
 
-- **A** – strong model, high level – App skeleton and notes on one device – waiting for answers
-  - F-001 – Installable web app that works offline, with the WEB.md basics
-  - F-002 – Text notes and checklists: create, edit, pin, colour
-  - F-003 – Archive, trash that empties after 30 days, and undo
-  - F-004 – Sorting, including Swedish A–Ö order
-  - F-005 – Theme: Auto (default), Light, Dark
-  - F-006 – Fast search on the device
-  - F-007 – The three latest links clickable on the card
-  - Question: base design or own design (D-002). Recommendation: own design, following the design sketch.
-  - Question: where the app is hosted and its address (D-003). Recommendation: Cloudflare, arranged with trythis-infra.
-- **B** – strong model, high level – Text formatting – builds on A
-  - F-008 – Formatting toolbar and Markdown shortcuts, stored as Markdown
-- **C** – strong model, high level – Account, encryption and recovery – builds on A – waiting for answers
+- **A** – strong model, high level – Account, encryption and recovery – waiting for answers
   - F-009 – Account with password, end-to-end encryption, 12-word recovery key
   - F-011 – Export all notes
   - Question: sign-in model (D-004). Recommendation: password-based account where the encryption key never leaves the device, plus the recovery key.
-- **D** – strong model, high level – Sync between devices – builds on C
+- **B** – strong model, high level – Sync between devices – builds on A – waiting for answers
   - F-010 – Encrypted sync between Android and Mac, keeping both versions on conflict
-- **E** – strong model, high level – Reminders – builds on D
-  - F-012 – Reminders with push notifications, including recurring
+  - Question: hosting, address and backend (D-003). Recommendation: Cloudflare Worker with a D1 database under trythis.one, arranged with trythis-infra.
+- **C** – strong model, high level – Reminders – builds on B
+  - F-012 – Reminders with push notifications, including recurring, and sorting notes by reminder time
   - F-013 – Note content in the notification, decrypted on the device
   - F-014 – Snooze from the notification
-- **F** – standard model, medium level – Share and import – builds on A
+- **D** – standard model, medium level – Share and import – builds on A
   - F-015 – Share to the app from Android
   - F-017 – Import from Google Keep
-- **G** – standard model, medium level – Email reminders – builds on E
+- **E** – standard model, medium level – Email reminders – builds on C
   - F-016 – Email reminders via Mailjet, title only
   - D-006 – Legal check for email reminders (GDPR, Mailjet as processor)
 
@@ -41,17 +30,8 @@ Parked: D-005 (app name), D-007 (text note in the design sketch), F-018 to F-022
 
 | ID | Priority | Status | Item |
 |---|---|---|---|
-| D-002 | High | Open | Choose base design or own design (WEB.md point 9). The design sketch is a proposal for an own design. |
-| D-003 | High | Open | Hosting, address and backend. Ask trythis-infra (shared Cloudflare account and domains). |
+| D-003 | High | Open | Hosting, address and backend for sync. Ask trythis-infra (shared Cloudflare account and domains). Until then the app is published on GitHub Pages. |
 | D-004 | High | Open | Sign-in model with end-to-end encryption: what the user types on a new device, and what happens with a forgotten password. |
-| F-001 | High | In progress (2026-12-15, Claude chat session) | Installable PWA, works offline, IndexedDB storage, WEB.md basics. |
-| F-002 | High | In progress (2026-12-15, Claude chat session) | Text notes and checklists: create, edit, delete, pin, colour, switch between text and checklist, drag to reorder items, collapsible checked items. |
-| F-003 | High | In progress (2026-12-15, Claude chat session) | Archive, trash with automatic emptying after 30 days, undo toast. |
-| F-004 | High | In progress (2026-12-15, Claude chat session) | Sorting: last edited (default), created, title A–Ö, reminder time, manual. Checklist items A–Ö. Swedish collation (Å, Ä, Ö last). |
-| F-005 | Medium | In progress (2026-12-15, Claude chat session) | Theme: Auto (default), Light, Dark. |
-| F-006 | High | In progress (2026-12-15, Claude chat session) | Fast local search. |
-| F-007 | Medium | In progress (2026-12-15, Claude chat session) | The three most recent links in a note shown clickable on the card. |
-| F-008 | Medium | In progress (2026-12-15, Claude chat session) | Select text and format it from a toolbar (heading, bold, italic, strikethrough, lists, checklist, quote, link); Markdown shortcuts; stored as Markdown. |
 | F-009 | High | Open | Account, end-to-end encryption, 12-word recovery key shown at setup. |
 | F-010 | High | Open | Encrypted sync between devices; keep both versions on conflict. |
 | F-011 | High | Open | Export all notes (JSON and Markdown). |
@@ -69,9 +49,19 @@ Parked: D-005 (app name), D-007 (text note in the design sketch), F-018 to F-022
 | F-020 | Low | Parked | Labels. |
 | F-021 | Low | Parked | App lock with PIN or fingerprint. |
 | F-022 | Low | Parked | Import reminders from Google Tasks. |
+| D-008 | Low | Open | `npm audit` reports moderate issues in build-only tools (glob and minimatch inside the PWA plugin's Workbox build). Nothing reaches the published app; update when the plugin updates. |
 
 ## Done
 
 | ID | Done | Item |
 |---|---|---|
+| D-002 | 2026-12-15 | Own design following the design sketch (not the shared base design). |
+| F-001 | 2026-12-15 | Installable web app that works offline; notes stored in IndexedDB; WEB.md basics; published on GitHub Pages. |
+| F-002 | 2026-12-15 | Text notes and checklists: create, edit, pin, colour, switch between text and checklist, drag to reorder items, collapsible checked items, make a copy. |
+| F-003 | 2026-12-15 | Archive, trash emptied after 30 days, undo toast, delete forever and empty trash with confirmation. |
+| F-004 | 2026-12-15 | Sorting: last edited, created, title A–Ö (Swedish order), manual drag. Checklist items A–Ö. Sorting by reminder time comes with F-012. |
+| F-005 | 2026-12-15 | Theme: Auto (default), Light, Dark. |
+| F-006 | 2026-12-15 | Search on the device across title, text and checklist items. |
+| F-007 | 2026-12-15 | The three newest links shown clickable on the card, with "+ N more links". |
+| F-008 | 2026-12-15 | Formatting toolbar (floating at the selection on computers, above the keyboard on phones), Markdown shortcuts, stored as Markdown. |
 | D-001 | 2026-12-06 | Design sketch: notes grid (light and dark), checklist, reminder, Mac view, settings, recovery key, notification with snooze, share to app. |

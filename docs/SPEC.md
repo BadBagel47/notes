@@ -27,6 +27,7 @@ Views in the sketch: notes grid (mobile, light and dark), checklist note, remind
 - Mac: sidebar with Notes, Reminders, Archive, Trash, and an "End-to-end encrypted · synced" status.
 - Product text in English (project language).
 - Not yet in the sketch: a text note with the formatting toolbar (set aside by the user).
+- Built differently from the sketch: the mobile bottom bar has only "new checklist" and "new note" until reminders exist; the sidebar shows "Stored on this device" until sync exists.
 - WEB.md basics apply from the start.
 
 ## 4. Features
@@ -90,8 +91,10 @@ Views in the sketch: notes grid (mobile, light and dark), checklist note, remind
 Proposals, not decisions. Anything that shapes the product is asked as a question in the backlog first.
 
 ### 5.1 App
-- PWA: installable on Android and Mac, works offline, share target on Android.
-- Local storage in IndexedDB.
+- PWA: installable on Android and Mac, works offline, share target on Android (later).
+- Built with Svelte 5, Vite and TypeScript. Text editor: Tiptap 3 with its Markdown extension. Card previews: markdown-it with HTML disabled.
+- Local storage in IndexedDB; settings (theme, sort) in localStorage. Both are only used for the app's own function, so no cookie consent is needed.
+- The Inter font is bundled with the app, not loaded from Google Fonts.
 - Hosting and address via the shared infrastructure owner (trythis-infra); Cloudflare is the user's preferred provider.
 
 ### 5.2 Encryption
