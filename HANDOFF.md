@@ -35,8 +35,8 @@ Stack: Svelte 5 + Vite + TypeScript, Tiptap 3 with @tiptap/markdown for the text
 ## One-time actions
 
 - Done: Dependabot security updates, secret scanning and push protection are on (checked 2026-12-15).
-- Pending (2026-12-15): turn on GitHub Pages with "GitHub Actions" as source (the agent cannot do it through the API). The first deploy failed only because Pages was off; re-run the workflow afterwards.
-- Pending: CodeQL default setup is not configured. The repo now has code; the user is asked to turn it on.
+- Done 2026-12-15: GitHub Pages turned on with "GitHub Actions" as source; first deploy succeeded.
+- Done 2026-12-15: CodeQL default setup is configured.
 
 ## Limitations (2026-12-15)
 
